@@ -1,0 +1,392 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #48baff;
+    --white: #ffffff;
+    --muted: #aab8ca;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--white);
+
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(18,75,130,.55), transparent 48%),
+        radial-gradient(ellipse at 50% 0%, rgba(13,52,99,.55), transparent 55%),
+        linear-gradient(145deg, #01050c, #06182d 55%, #01050c);
+
+    overflow-x: hidden;
+}
+
+.bevscape {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    padding: 26px 4%;
+}
+
+/* Background Circle */
+
+.bevscape::before {
+    content: "";
+    position: absolute;
+    width: 90vw;
+    height: 90vw;
+    max-height: 850px;
+
+    border: 1px solid rgba(82,177,255,.23);
+    border-radius: 50%;
+
+    left: 50%;
+    top: -57vw;
+
+    transform: translateX(-50%);
+
+    box-shadow: 0 0 55px rgba(32,139,255,.12);
+}
+
+/* Header */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    z-index: 2;
+}
+
+.bmw-logo {
+    width: 48px;
+    height: 48px;
+    border: 2px solid white;
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    background: conic-gradient(
+        #dcefff 0 25%,
+        #237fca 0 50%,
+        #dcefff 0 75%,
+        #237fca 0
+    );
+
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.brand-divider {
+    width: 1px;
+    height: 42px;
+    background: rgba(255,255,255,.65);
+}
+
+.brand-name {
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+.header-text {
+    margin-left: auto;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #c5d1df;
+}
+
+/* Intro */
+
+.intro {
+    text-align: center;
+    margin: 65px 0 35px;
+    position: relative;
+}
+
+.intro p {
+    color: #9db9d5;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+.intro h1 {
+    font-size: clamp(23px, 3vw, 42px);
+    font-weight: 300;
+    letter-spacing: 7px;
+}
+
+/* Vehicle Panels */
+
+.vehicle-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+
+    max-width: 1500px;
+    margin: 30px auto 0;
+}
+
+.car-panel {
+    position: relative;
+    text-align: center;
+    cursor: pointer;
+
+    padding: 12px 8px 22px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(9,29,52,.08),
+        rgba(3,13,27,.25)
+    );
+
+    transition: border-color .3s ease,
+                background .3s ease;
+}
+
+.car-panel:hover {
+    border-color: rgba(83,185,255,.45);
+    background: rgba(22,67,109,.18);
+}
+
+/* Car Image */
+
+.vehicle-image-wrap {
+    width: 100%;
+    height: clamp(180px, 25vw, 340px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.vehicle-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    display: block;
+
+    filter: drop-shadow(0 18px 18px rgba(0,0,0,.6));
+
+    transform-origin: center center;
+}
+
+/* Vehicle Information */
+
+.vehicle-info h2 {
+    font-size: 29px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin: 8px 0;
+}
+
+.vehicle-info p {
+    color: #aab9ca;
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 1.7;
+
+    min-height: 30px;
+    margin-bottom: 12px;
+}
+
+.explore-btn {
+    color: white;
+    background: transparent;
+
+    border: 1px solid rgba(213,235,255,.7);
+    border-radius: 30px;
+
+    padding: 10px 22px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.explore-btn:hover {
+    background: rgba(49,151,231,.2);
+    border-color: var(--blue);
+}
+
+/* Fullscreen */
+
+.fullscreen {
+    position: fixed;
+    inset: 0;
+
+    z-index: 20;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 60% 55%, rgba(28,101,171,.48), transparent 52%),
+        linear-gradient(135deg, #01050c, #071a30 60%, #01050c);
+}
+
+.fullscreen.is-open {
+    display: flex;
+}
+
+.fullscreen-glow {
+    position: absolute;
+
+    width: 75vw;
+    height: 75vw;
+
+    border: 1px solid rgba(82,177,255,.25);
+    border-radius: 50%;
+
+    box-shadow: 0 0 80px rgba(33,143,255,.15);
+}
+
+.fullscreen-image-wrap {
+    position: absolute;
+
+    width: 82vw;
+    height: 65vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fullscreen-image-wrap .vehicle-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.fullscreen-copy {
+    position: absolute;
+    left: 7vw;
+    bottom: 9vh;
+    z-index: 2;
+}
+
+.fullscreen-copy p {
+    color: #9db9d5;
+    letter-spacing: 4px;
+    font-size: 10px;
+    margin-bottom: 15px;
+}
+
+.fullscreen-copy h2 {
+    font-size: clamp(36px, 6vw, 76px);
+    font-weight: 300;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.fullscreen-copy span {
+    color: #c0d0e1;
+    font-size: 14px;
+}
+
+/* Close Button */
+
+.close-btn {
+    position: absolute;
+    top: 28px;
+    right: 34px;
+    z-index: 5;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.65);
+
+    color: white;
+    background: rgba(4,16,30,.4);
+
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 760px) {
+
+    .bevscape {
+        padding: 18px 16px 36px;
+    }
+
+    .brand {
+        gap: 11px;
+    }
+
+    .bmw-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand-name {
+        font-size: 22px;
+    }
+
+    .header-text {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .intro {
+        margin: 44px 0 18px;
+    }
+
+    .intro h1 {
+        letter-spacing: 3px;
+    }
+
+    .vehicle-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .car-panel {
+        display: grid;
+        grid-template-columns: 1.2fr .8fr;
+        align-items: center;
+        padding: 8px;
+    }
+
+    .vehicle-image-wrap {
+        height: 165px;
+    }
+
+    .vehicle-info h2 {
+        font-size: 25px;
+    }
+
+    .vehicle-info p {
+        font-size: 8px;
+        min-height: 0;
+    }
+
+    .fullscreen-image-wrap {
+        width: 100vw;
+        height: 48vh;
+        top: 18%;
+    }
+
+    .fullscreen-copy {
+        left: 7vw;
+        bottom: 10vh;
+    }
+}

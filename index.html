@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BMW BEVScape</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- GSAP Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+</head>
+
+<body>
+
+<main class="bevscape">
+
+    <!-- Header -->
+    <header class="brand">
+        <div class="bmw-logo">BMW</div>
+
+        <span class="brand-divider"></span>
+
+        <span class="brand-name">BEVScape</span>
+
+        <span class="header-text">THE FUTURE IS ELECTRIC</span>
+    </header>
+
+    <!-- Main Heading -->
+    <section class="intro">
+        <p>INNOVATION · PERFORMANCE · SUSTAINABILITY</p>
+        <h1>EXPLORE THE ELECTRIC LINEUP</h1>
+    </section>
+
+    <!-- Vehicle Panels -->
+    <section class="vehicle-container">
+
+        <!-- BMW iX1 -->
+        <div class="car-panel" data-model="ix1">
+
+            <div class="vehicle-image-wrap">
+                <img src="assets/ix1.svg" class="vehicle-image" alt="BMW iX1">
+            </div>
+
+            <div class="vehicle-info">
+                <h2>iX1</h2>
+                <p>THE COMPACT ELECTRIC SUV</p>
+                <button class="explore-btn">EXPLORE ↗</button>
+            </div>
+
+        </div>
+
+        <!-- BMW iX -->
+        <div class="car-panel featured" data-model="ix">
+
+            <div class="vehicle-image-wrap">
+                <img src="assets/ix.svg" class="vehicle-image" alt="BMW iX">
+            </div>
+
+            <div class="vehicle-info">
+                <h2>iX</h2>
+                <p>THE ALL-ELECTRIC SPORTS ACTIVITY VEHICLE</p>
+               <button class="explore-btn"
+        onclick="window.location.href='https://www.bmwelectric-bevscape.in/'">
+    EXPLORE ↗
+</button>
+            </div>
+
+        </div>
+
+        <!-- BMW i7 -->
+        <div class="car-panel" data-model="i7">
+
+            <div class="vehicle-image-wrap">
+                <img src="assets/ix.svg" class="vehicle-image" alt="BMW i7">
+            </div>
+
+            <div class="vehicle-info">
+                <h2>i7</h2>
+                <p>THE ALL-ELECTRIC LUXURY SEDAN</p>
+                <button class="explore-btn"
+        onclick="window.location.href='https://www.bmwelectric-bevscape.in/'">
+    EXPLORE ↗
+</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Fullscreen Vehicle -->
+    <section class="fullscreen" id="fullscreen">
+
+        <button class="close-btn" id="closeFullscreen">×</button>
+
+        <div class="fullscreen-glow"></div>
+
+        <div class="fullscreen-image-wrap" id="fullscreenImageWrap">
+        </div>
+
+        <div class="fullscreen-copy">
+            <p>THE ELECTRIC EXPERIENCE</p>
+            <h2 id="fullscreenTitle">BMW iX</h2>
+            <span id="fullscreenDescription">
+                Designed for a new era of electric driving.
+            </span>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
